@@ -1,0 +1,15 @@
+pinecone
+huggingface_hub
+groq
+python-dotenv
+pypdf
+python-docx
+pandas
+striprtf
+pillow
+pytesseract
+requests
+beautifulsoup4
+openpyxl
+xlrd
+numpy
