@@ -25,3 +25,19 @@ chroma_db/
 .vscode/
 .idea/
 .DS_Store
+
+# Node & Frontend
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Uploads
+uploads/
+**/uploads/
+temp_uploads/
+**/temp_uploads/
+

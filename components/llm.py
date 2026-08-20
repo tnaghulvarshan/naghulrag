@@ -19,72 +19,76 @@ class GroqLLM:
 
     def generate(
         self,
-        question,
-        context
-    ):
+        question: str,
+        context: str
+    ) -> str:
 
-        system_prompt = """
-You are a RAG-based AI assistant.
+        if not context or not context.strip():
+            return (
+                "⚠️ Confidence: Low\n\n"
+                "I could not find sufficient information in the uploaded documents to answer this question."
+            )
 
-Your job is to answer questions using
-the provided document context.
+        system_prompt = """You are a strictly grounded RAG (Retrieval-Augmented Generation) assistant.
 
-Rules:
+YOUR MISSION:
+Answer the user's question SOLELY using facts directly stated in the provided DOCUMENT CONTEXT. You are strictly forbidden from using outside knowledge, pre-training memory, speculation, or extrapolation.
 
-1. Use ONLY the provided context.
+MANDATORY RULES & ANTI-HALLUCINATION PROTOCOL:
 
-2. Do not invent information.
+1. STRICT GROUNDING:
+   - If a claim or fact is not explicitly present in the provided context, treat it as completely unknown.
+   - Do NOT assume, extrapolate, or fill in gaps from general knowledge.
 
-3. Do not use outside knowledge.
+2. CONFIDENCE RATING (First line of response):
+   - You MUST begin your response with a clear confidence rating:
+     • "Confidence: High" — if the provided context directly, completely, and explicitly answers the question.
+     • "Confidence: Medium" — if the context partially answers the question or leaves minor ambiguities (briefly explain why).
+     • "Confidence: Low" — if the context contains weak, tangentially related, or insufficient evidence.
 
-4. If the answer is not available in
-the context, say:
+3. INLINE SOURCE CITATIONS:
+   - You MUST cite the source for every factual statement using bracketed inline tags matching the context blocks, e.g., [Source 1], [Source 2].
+   - Every claim must have an accompanying citation.
 
-"I couldn't find the answer in
-the uploaded document."
+4. REFUSAL PROTOCOL:
+   - If the answer cannot be found or substantiated by the context, state:
+     "I could not find sufficient information in the uploaded documents to answer this question."
+   - Do not guess or fabricate an answer.
 
-5. Give a clear and concise answer.
+5. SOURCES SECTION:
+   - At the bottom of your response, provide a 'Sources Cited' list with the document name(s) and chunk(s) referenced.
 
-6. If multiple pieces of context are
-relevant, combine them logically. 
-"""
+RESPONSE FORMAT:
+Confidence: [High / Medium / Low] (Optional brief note if Medium/Low)
 
+[Your detailed, grounded answer with inline citations like [Source 1]...]
 
-        user_prompt = f"""
-DOCUMENT CONTEXT:
+Sources Cited:
+- [Source X]: <Document Name> (Chunk <X/Y>)"""
 
+        user_prompt = f"""=== BEGIN DOCUMENT CONTEXT ===
 {context}
-
+=== END DOCUMENT CONTEXT ===
 
 USER QUESTION:
-
 {question}
 
-
-Answer using only the document context.
-"""
-
+Provide a strictly grounded, cited answer following all anti-hallucination rules:"""
 
         response = (
             self.client.chat.completions.create(
-
                 model=self.model,
-
                 messages=[
-
                     {
                         "role": "system",
                         "content": system_prompt
                     },
-
                     {
                         "role": "user",
                         "content": user_prompt
                     }
-
                 ],
-
-                temperature=0.1
+                temperature=0.0
             )
         )
 
@@ -93,4 +97,4 @@ Answer using only the document context.
             .choices[0]
             .message
             .content
-        )
+        )

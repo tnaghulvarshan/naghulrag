@@ -1,4 +1,6 @@
 from pathlib import Path
+import os
+import shutil
 
 import pandas as pd
 from pypdf import PdfReader
@@ -8,6 +10,18 @@ from striprtf.striprtf import rtf_to_text
 from PIL import Image
 
 import pytesseract
+
+# Auto-detect Tesseract OCR binary path on Windows if not in PATH
+if not shutil.which("tesseract"):
+    for _tess_path in [
+        os.path.expandvars(r"%LOCALAPPDATA%\Programs\Tesseract-OCR\tesseract.exe"),
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+    ]:
+        if os.path.exists(_tess_path):
+            pytesseract.pytesseract.tesseract_cmd = _tess_path
+            break
+
 
 
 class DocumentLoader:

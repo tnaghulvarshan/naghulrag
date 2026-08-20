@@ -1,0 +1,12 @@
+{
+  "employee_payroll_data.csv": {
+    "source": "employee_payroll_data.csv",
+    "file_name": "employee_payroll_data.csv",
+    "file_type": ".csv",
+    "file_size": 7187,
+    "file_size_formatted": "7.0 KB",
+    "total_chunks": 48,
+    "created_at": "2026-08-21 01:27:32",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\employee_payroll_data.csv"
+  }
+}

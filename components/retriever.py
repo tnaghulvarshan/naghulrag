@@ -1,4 +1,4 @@
-from config import TOP_K
+from config import TOP_K, SIMILARITY_THRESHOLD
 
 
 class Retriever:
@@ -10,14 +10,14 @@ class Retriever:
     ):
 
         self.embedder = embedder
-
         self.vector_store = vector_store
 
 
     def retrieve(
         self,
         question,
-        top_k=TOP_K
+        top_k=TOP_K,
+        threshold=SIMILARITY_THRESHOLD
     ):
 
         # ==========================================
@@ -36,15 +36,13 @@ class Retriever:
         # ==========================================
 
         results = self.vector_store.search(
-
             query_embedding,
-
             top_k
         )
 
 
         # ==========================================
-        # 3. GET MATCHES
+        # 3. GET MATCHES & FILTER BY THRESHOLD
         # ==========================================
 
         matches = results.get(
@@ -52,15 +50,14 @@ class Retriever:
             []
         )
 
-
         retrieved = []
 
-
-        # ==========================================
-        # 4. PROCESS RESULTS
-        # ==========================================
-
         for match in matches:
+            score = float(match.get("score", 0.0))
+
+            # Retrieval Threshold Filtering: Discard low-relevance matches
+            if score < threshold:
+                continue
 
             metadata = (
                 match.get(
@@ -74,21 +71,11 @@ class Retriever:
                 ""
             )
 
-            score = match.get(
-                "score",
-                0
-            )
-
-
             retrieved.append({
-
                 "text": document,
-
                 "metadata": metadata,
-
+                "score": score,
                 "distance": score
-
             })
 
-
-        return retrieved
+        return retrieved

@@ -36,6 +36,8 @@ CHUNK_OVERLAP = 75
 # ==============================
 
 TOP_K = 5
+SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", "0.55"))
+
 
 
 # ==========================================

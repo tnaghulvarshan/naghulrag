@@ -1,0 +1,7 @@
+{
+    "venvPath": "D:\\AiMore\\rag-assignment",
+    "venv": ".venv",
+    "extraPaths": [
+        "D:\\AiMore\\rag-assignment\\.venv\\Lib\\site-packages"
+    ]
+}
