@@ -8,5 +8,245 @@
     "total_chunks": 48,
     "created_at": "2026-08-21 01:27:32",
     "source_path": "D:\\AiMore\\rag-assignment\\uploads\\employee_payroll_data.csv"
+  },
+  "01_Employee_Terms_and_Conditions.docx": {
+    "source": "01_Employee_Terms_and_Conditions.docx",
+    "file_name": "01_Employee_Terms_and_Conditions.docx",
+    "file_type": ".docx",
+    "file_size": 38020,
+    "file_size_formatted": "37.1 KB",
+    "total_chunks": 8,
+    "created_at": "2026-08-23 22:54:29",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\01_Employee_Terms_and_Conditions.docx"
+  },
+  "02_Code_of_Conduct_Policy.docx": {
+    "source": "02_Code_of_Conduct_Policy.docx",
+    "file_name": "02_Code_of_Conduct_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37657,
+    "file_size_formatted": "36.8 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:35",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\02_Code_of_Conduct_Policy.docx"
+  },
+  "03_Attendance_and_Working_Hours_Policy.docx": {
+    "source": "03_Attendance_and_Working_Hours_Policy.docx",
+    "file_name": "03_Attendance_and_Working_Hours_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37607,
+    "file_size_formatted": "36.7 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:38",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\03_Attendance_and_Working_Hours_Policy.docx"
+  },
+  "04_Leave_Policy.docx": {
+    "source": "04_Leave_Policy.docx",
+    "file_name": "04_Leave_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37544,
+    "file_size_formatted": "36.7 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:40",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\04_Leave_Policy.docx"
+  },
+  "05_Remote_Work_Policy.docx": {
+    "source": "05_Remote_Work_Policy.docx",
+    "file_name": "05_Remote_Work_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37603,
+    "file_size_formatted": "36.7 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:43",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\05_Remote_Work_Policy.docx"
+  },
+  "06_Information_Security_and_Data_Protection_Policy.docx": {
+    "source": "06_Information_Security_and_Data_Protection_Policy.docx",
+    "file_name": "06_Information_Security_and_Data_Protection_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37649,
+    "file_size_formatted": "36.8 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:45",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\06_Information_Security_and_Data_Protection_Policy.docx"
+  },
+  "07_Confidentiality_and_Intellectual_Property_Policy.docx": {
+    "source": "07_Confidentiality_and_Intellectual_Property_Policy.docx",
+    "file_name": "07_Confidentiality_and_Intellectual_Property_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37550,
+    "file_size_formatted": "36.7 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:48",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\07_Confidentiality_and_Intellectual_Property_Policy.docx"
+  },
+  "08_Acceptable_Use_of_IT_Resources_Policy.docx": {
+    "source": "08_Acceptable_Use_of_IT_Resources_Policy.docx",
+    "file_name": "08_Acceptable_Use_of_IT_Resources_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37613,
+    "file_size_formatted": "36.7 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:50",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\08_Acceptable_Use_of_IT_Resources_Policy.docx"
+  },
+  "09_Anti_Harassment_and_Workplace_Conduct_Policy.docx": {
+    "source": "09_Anti_Harassment_and_Workplace_Conduct_Policy.docx",
+    "file_name": "09_Anti_Harassment_and_Workplace_Conduct_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37599,
+    "file_size_formatted": "36.7 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:54:53",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\09_Anti_Harassment_and_Workplace_Conduct_Policy.docx"
+  },
+  "10_Equal_Opportunity_and_Non_Discrimination_Policy.docx": {
+    "source": "10_Equal_Opportunity_and_Non_Discrimination_Policy.docx",
+    "file_name": "10_Equal_Opportunity_and_Non_Discrimination_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37438,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:54:55",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\10_Equal_Opportunity_and_Non_Discrimination_Policy.docx"
+  },
+  "11_Anti_Bribery_and_Anti_Corruption_Policy.docx": {
+    "source": "11_Anti_Bribery_and_Anti_Corruption_Policy.docx",
+    "file_name": "11_Anti_Bribery_and_Anti_Corruption_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37485,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:54:58",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\11_Anti_Bribery_and_Anti_Corruption_Policy.docx"
+  },
+  "12_Conflict_of_Interest_Policy.docx": {
+    "source": "12_Conflict_of_Interest_Policy.docx",
+    "file_name": "12_Conflict_of_Interest_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37390,
+    "file_size_formatted": "36.5 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:00",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\12_Conflict_of_Interest_Policy.docx"
+  },
+  "13_Social_Media_Policy.docx": {
+    "source": "13_Social_Media_Policy.docx",
+    "file_name": "13_Social_Media_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37439,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:02",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\13_Social_Media_Policy.docx"
+  },
+  "14_Company_Assets_Policy.docx": {
+    "source": "14_Company_Assets_Policy.docx",
+    "file_name": "14_Company_Assets_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37419,
+    "file_size_formatted": "36.5 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:04",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\14_Company_Assets_Policy.docx"
+  },
+  "15_Expense_and_Travel_Policy.docx": {
+    "source": "15_Expense_and_Travel_Policy.docx",
+    "file_name": "15_Expense_and_Travel_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37432,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:06",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\15_Expense_and_Travel_Policy.docx"
+  },
+  "16_Performance_Management_Policy.docx": {
+    "source": "16_Performance_Management_Policy.docx",
+    "file_name": "16_Performance_Management_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37397,
+    "file_size_formatted": "36.5 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:08",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\16_Performance_Management_Policy.docx"
+  },
+  "17_Disciplinary_Action_Policy.docx": {
+    "source": "17_Disciplinary_Action_Policy.docx",
+    "file_name": "17_Disciplinary_Action_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37461,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:10",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\17_Disciplinary_Action_Policy.docx"
+  },
+  "19_Whistleblower_Policy.docx": {
+    "source": "19_Whistleblower_Policy.docx",
+    "file_name": "19_Whistleblower_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37455,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:13",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\19_Whistleblower_Policy.docx"
+  },
+  "20_Health_Safety_and_Workplace_Security_Policy.docx": {
+    "source": "20_Health_Safety_and_Workplace_Security_Policy.docx",
+    "file_name": "20_Health_Safety_and_Workplace_Security_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37453,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:15",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\20_Health_Safety_and_Workplace_Security_Policy.docx"
+  },
+  "21_Employee_Privacy_Policy.docx": {
+    "source": "21_Employee_Privacy_Policy.docx",
+    "file_name": "21_Employee_Privacy_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37476,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:17",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\21_Employee_Privacy_Policy.docx"
+  },
+  "22_Recruitment_and_Background_Verification_Policy.docx": {
+    "source": "22_Recruitment_and_Background_Verification_Policy.docx",
+    "file_name": "22_Recruitment_and_Background_Verification_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37447,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:19",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\22_Recruitment_and_Background_Verification_Policy.docx"
+  },
+  "23_Training_and_Development_Policy.docx": {
+    "source": "23_Training_and_Development_Policy.docx",
+    "file_name": "23_Training_and_Development_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37411,
+    "file_size_formatted": "36.5 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:21",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\23_Training_and_Development_Policy.docx"
+  },
+  "24_Employee_Separation_and_Exit_Policy.docx": {
+    "source": "24_Employee_Separation_and_Exit_Policy.docx",
+    "file_name": "24_Employee_Separation_and_Exit_Policy.docx",
+    "file_type": ".docx",
+    "file_size": 37482,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 4,
+    "created_at": "2026-08-23 22:55:23",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\24_Employee_Separation_and_Exit_Policy.docx"
+  },
+  "25_Employee_Acknowledgment_and_Policy_Acceptance.docx": {
+    "source": "25_Employee_Acknowledgment_and_Policy_Acceptance.docx",
+    "file_name": "25_Employee_Acknowledgment_and_Policy_Acceptance.docx",
+    "file_type": ".docx",
+    "file_size": 37525,
+    "file_size_formatted": "36.6 KB",
+    "total_chunks": 5,
+    "created_at": "2026-08-23 22:55:25",
+    "source_path": "D:\\AiMore\\rag-assignment\\uploads\\25_Employee_Acknowledgment_and_Policy_Acceptance.docx"
   }
 }

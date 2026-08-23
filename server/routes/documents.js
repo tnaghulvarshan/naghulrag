@@ -32,65 +32,95 @@ router.get('/', requireAuth, async (req, res) => {
   }
 });
 
-// ADMIN ONLY: Upload File for RAG Ingestion
-router.post('/upload', requireAuth, requireAdmin, upload.single('file'), async (req, res) => {
-  if (!req.file) {
-    return res.status(400).json({ message: 'No file uploaded.' });
+// ADMIN ONLY: Upload File(s) for RAG Ingestion (Supports single and multiple files)
+router.post('/upload', requireAuth, requireAdmin, upload.any(), async (req, res) => {
+  const rawFiles = req.files || (req.file ? [req.file] : []);
+  if (!rawFiles || rawFiles.length === 0) {
+    return res.status(400).json({ message: 'No file(s) uploaded.' });
   }
 
-  const tempFilePath = req.file.path;
-  const originalName = req.file.originalname;
+  const successDocs = [];
+  const errors = [];
 
-  try {
-    // Forward multipart file to Python RAG FastAPI service
-    const formData = new FormData();
-    formData.append('file', fs.createReadStream(tempFilePath), originalName);
+  for (const file of rawFiles) {
+    const tempFilePath = file.path;
+    const originalName = file.originalname;
 
-    const ragResponse = await axios.post(`${RAG_SERVICE_URL}/api/rag/ingest`, formData, {
-      headers: {
-        ...formData.getHeaders(),
-      },
-      maxContentLength: Infinity,
-      maxBodyLength: Infinity,
-    });
-
-    const docMeta = ragResponse.data.document || {};
-
-    // Save/Upsert in MongoDB
-    const doc = await Document.findOneAndUpdate(
-      { source: originalName },
-      {
-        source: originalName,
-        fileName: originalName,
-        fileType: docMeta.file_type || path.extname(originalName).toLowerCase(),
-        fileSize: docMeta.file_size || req.file.size,
-        fileSizeFormatted: docMeta.file_size_formatted || `${(req.file.size / 1024).toFixed(1)} KB`,
-        totalChunks: docMeta.total_chunks || 0,
-        sourcePath: docMeta.source_path || originalName,
-        uploadedBy: req.user._id,
-        uploaderName: req.user.name,
-        createdAt: new Date(),
-      },
-      { upsert: true, new: true }
-    );
-
-    // Clean up temp file
     try {
-      fs.unlinkSync(tempFilePath);
-    } catch (_) {}
+      // Forward multipart file to Python RAG FastAPI service
+      const formData = new FormData();
+      formData.append('file', fs.createReadStream(tempFilePath), originalName);
 
-    res.status(201).json({
-      message: `File '${originalName}' successfully ingested into RAG vector database.`,
-      document: doc,
-    });
-  } catch (err) {
-    try {
-      fs.unlinkSync(tempFilePath);
-    } catch (_) {}
+      const ragResponse = await axios.post(`${RAG_SERVICE_URL}/api/rag/ingest`, formData, {
+        headers: {
+          ...formData.getHeaders(),
+        },
+        maxContentLength: Infinity,
+        maxBodyLength: Infinity,
+      });
 
-    const errorMsg = err.response?.data?.detail || err.message;
-    res.status(500).json({ message: `RAG Ingestion Error: ${errorMsg}` });
+      const docMeta = ragResponse.data.document || {};
+
+      // Save/Upsert in MongoDB
+      const doc = await Document.findOneAndUpdate(
+        { source: originalName },
+        {
+          source: originalName,
+          fileName: originalName,
+          fileType: docMeta.file_type || path.extname(originalName).toLowerCase(),
+          fileSize: docMeta.file_size || file.size,
+          fileSizeFormatted: docMeta.file_size_formatted || `${(file.size / 1024).toFixed(1)} KB`,
+          totalChunks: docMeta.total_chunks || 0,
+          sourcePath: docMeta.source_path || originalName,
+          uploadedBy: req.user._id,
+          uploaderName: req.user.name,
+          createdAt: new Date(),
+        },
+        { upsert: true, new: true }
+      );
+
+      successDocs.push(doc);
+
+      // Clean up temp file
+      try {
+        fs.unlinkSync(tempFilePath);
+      } catch (_) {}
+    } catch (err) {
+      try {
+        fs.unlinkSync(tempFilePath);
+      } catch (_) {}
+
+      const errorMsg = err.response?.data?.detail || err.response?.data?.message || err.message;
+      errors.push({
+        filename: originalName,
+        error: errorMsg,
+      });
+    }
   }
+
+  if (successDocs.length === 0 && errors.length > 0) {
+    return res.status(500).json({
+      message: `Failed to ingest file(s): ${errors.map((e) => `${e.filename} (${e.error})`).join(', ')}`,
+      errors,
+    });
+  }
+
+  const summaryMessage =
+    rawFiles.length === 1
+      ? `File '${rawFiles[0].originalname}' successfully ingested into RAG vector database.`
+      : `Successfully ingested ${successDocs.length} of ${rawFiles.length} file(s) into RAG vector database.${
+          errors.length > 0 ? ` (${errors.length} failed)` : ''
+        }`;
+
+  res.status(201).json({
+    message: summaryMessage,
+    total: rawFiles.length,
+    successful: successDocs.length,
+    failed: errors.length,
+    documents: successDocs,
+    document: successDocs[0] || null, // backward compatibility
+    errors: errors.length > 0 ? errors : undefined,
+  });
 });
 
 // ADMIN ONLY: Ingest Web URL

@@ -119,6 +119,53 @@ async def ingest_file(file: UploadFile = File(...)):
         raise HTTPException(status_code=500, detail=str(e))
 
 
+@app.post("/api/rag/ingest-multiple")
+async def ingest_multiple_files(files: list[UploadFile] = File(...)):
+    if not files:
+        raise HTTPException(status_code=400, detail="No files provided for ingestion")
+
+    results = []
+    successful = 0
+    failed = 0
+
+    for file in files:
+        if not file.filename:
+            continue
+
+        dest_path = UPLOAD_DIR / file.filename
+        try:
+            with open(dest_path, "wb") as buffer:
+                shutil.copyfileobj(file.file, buffer)
+
+            rag.ingest(dest_path)
+
+            doc_meta = rag.vector_store.get_document(file.filename)
+            successful += 1
+            results.append({
+                "filename": file.filename,
+                "status": "success",
+                "message": f"Successfully ingested {file.filename}",
+                "document": doc_meta
+            })
+        except Exception as e:
+            failed += 1
+            results.append({
+                "filename": file.filename,
+                "status": "error",
+                "error": str(e),
+                "message": f"Failed to ingest {file.filename}: {str(e)}"
+            })
+
+    return {
+        "success": failed == 0,
+        "total": len(files),
+        "successful": successful,
+        "failed": failed,
+        "results": results,
+        "message": f"Processed {len(files)} files: {successful} succeeded, {failed} failed."
+    }
+
+
 @app.post("/api/rag/ingest-url")
 def ingest_url(req: URLIngestRequest):
     url = req.url.strip()

@@ -545,44 +545,8 @@ export default function ChatArea({
 
           {/* Right Action Icons */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-            {/* Think toggle button */}
-            <button
-              onClick={() => setThinkActive(!thinkActive)}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-                padding: '5px 10px',
-                borderRadius: 'var(--radius-pill)',
-                backgroundColor: thinkActive ? 'rgba(245, 158, 11, 0.2)' : 'transparent',
-                border: thinkActive ? '1px solid var(--accent-gold)' : 'none',
-                color: thinkActive ? 'var(--accent-gold)' : 'var(--text-secondary)',
-                fontSize: '13px',
-                fontWeight: 500,
-                cursor: 'pointer',
-              }}
-            >
-              <Sparkles size={14} />
-              <span>Think</span>
-            </button>
-
-            {/* Microphone Icon */}
-            <button
-              title="Voice Input"
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: 'var(--text-secondary)',
-                cursor: 'pointer',
-                padding: '6px',
-                borderRadius: '50%',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-              }}
-            >
-              <Mic size={18} />
-            </button>
+           
+           
 
             {/* Golden Voice / Submit Button (Matching reference screenshot) */}
             <button
